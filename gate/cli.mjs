@@ -16,7 +16,7 @@ if (cmd === "intent" && rest[0] === "--clear") { rmSync(join(HOME, "intent.json"
 else if (cmd === "intent" && rest.length) {
   let forMs = 60 * 60 * 1000; const i = rest.indexOf("--for");
   if (i !== -1) { const m = /^(\d+)(m|h)$/.exec(rest[i + 1] || ""); if (!m) { console.error("usage: --for 30m | --for 2h"); process.exit(1); } forMs = Number(m[1]) * (m[2] === "h" ? 3600e3 : 60e3); rest.splice(i, 2); }
-  const o = writeIntent(rest.join(" "), forMs); console.log(`developer intent recorded, signed, valid until ${o.expiresAt}:\n  "${o.text}"`); }
+  const o = writeIntent(rest.join(" "), forMs); console.log(`owner intent recorded, signed, valid until ${o.expiresAt}:\n  "${o.text}"`); }
 else if (cmd === "intent") { const i = readIntent(); console.log(!i ? "no intent recorded" : i.invalid ? `intent present but NOT a grant (${i.invalid})` : `"${i.text}" (since ${i.at}, until ${i.expiresAt})`); }
 else if (cmd === "issue" && rest[0]) {
   // record a real GitHub issue or PR with its author association, an attribute GitHub authenticates

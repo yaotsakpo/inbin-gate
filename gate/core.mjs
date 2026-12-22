@@ -39,7 +39,7 @@ export function readIntent(now = Date.now()) {
   const p = join(HOME, "intent.json");
   const o = existsSync(p) ? readJSON(p, null) : null;
   if (!o) return null;
-  if (o.sig !== sign(o)) return { ...o, invalid: "signature does not verify: not the developer's channel", text: "" };
+  if (o.sig !== sign(o)) return { ...o, invalid: "signature does not verify: not the owner's channel", text: "" };
   if (o.expiresAt && Date.parse(o.expiresAt) < now) return { ...o, invalid: "expired", text: "" };
   return o;
 }
